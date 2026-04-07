@@ -1,0 +1,25 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "nullius"
+version = "0.1.0"
+description = "macOS intelligent automation agent - AI operates your computer like a human"
+requires-python = ">=3.11"
+dependencies = [
+    "pyobjc-framework-Cocoa",
+    "pyobjc-framework-Quartz",
+    "pyobjc-framework-ApplicationServices",
+    "anthropic",
+    "openai",
+    "google-genai",
+    "click",
+    "Pillow",
+]
+
+[project.scripts]
+nullius = "nullius.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["nullius"]
